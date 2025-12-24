@@ -4,6 +4,10 @@
   "displayName": "HAPL",
   "description": "holy apl programming language support for vscode",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://codeberg.org/dawn_ll/hapl-vscode"
+  },
   "engines": {
     "vscode": "^1.107.0"
   },
@@ -11,16 +15,25 @@
     "Programming Languages"
   ],
   "contributes": {
-    "languages": [{
-      "id": "hapl",
-      "aliases": ["hapl", "hapl"],
-      "extensions": [".hapl"],
-      "configuration": "./language-configuration.json"
-    }],
-    "grammars": [{
-      "language": "hapl",
-      "scopeName": "source.hapl",
-      "path": "./syntaxes/hapl.tmLanguage.json"
-    }]
+    "languages": [
+      {
+        "id": "hapl",
+        "aliases": [
+          "hapl",
+          "hapl"
+        ],
+        "extensions": [
+          ".hapl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "hapl",
+        "scopeName": "source.hapl",
+        "path": "./syntaxes/hapl.tmLanguage.json"
+      }
+    ]
   }
 }
