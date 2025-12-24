@@ -18,10 +18,6 @@
         [
             "(",
             ")"
-        ],
-        [
-            "|",
-            "|"
         ]
     ],
     "autoClosingPairs": [
@@ -65,14 +61,6 @@
             "notIn": [
                 "string"
             ]
-        },
-        {
-            "open": "|",
-            "close": "|",
-            "notIn": [
-                "string",
-                "comment"
-            ]
         }
     ],
     "surroundingPairs": [
@@ -103,10 +91,6 @@
         [
             "#d#",
             "#d#"
-        ],
-        [
-            "|",
-            "|"
         ]
     ],
     "colorizedBracketPairs": [
@@ -124,7 +108,7 @@
         ]
     ],
     "indentationRules": {
-        "increaseIndentPattern": "^.*[:{]\\s*$|^\\s*\\|\\s*.*$",
+        "increaseIndentPattern": "^.*[:{]\\s*$",
         "decreaseIndentPattern": "^\\s*(return|else|\\})\\b"
     },
     "onEnterRules": [

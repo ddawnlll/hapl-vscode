@@ -26,6 +26,9 @@
 		},
 		{
 			"include": "#functions"
+		},
+		{
+			"include": "#punctuation"
 		}
 	],
 	"repository": {
@@ -178,6 +181,18 @@
 				{
 					"name": "entity.name.function.hapl",
 					"match": "(?<=abstraction\\s+)[a-z_][a-zA-Z0-9_]*"
+				}
+			]
+		},
+		"punctuation": {
+			"patterns": [
+				{
+					"name": "punctuation.separator.statement.hapl",
+					"match": "^\\s*\\|(?!>|->|>>|=>|>=)"
+				},
+				{
+					"name": "punctuation.separator.pattern.hapl",
+					"match": "\\|(?=\\s+[A-Z@_])"
 				}
 			]
 		}
