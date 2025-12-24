@@ -1,0 +1,165 @@
+{
+    "comments": {
+        "lineComment": "#",
+        "blockComment": [
+            "###",
+            "###"
+        ]
+    },
+    "brackets": [
+        [
+            "{",
+            "}"
+        ],
+        [
+            "[",
+            "]"
+        ],
+        [
+            "(",
+            ")"
+        ],
+        [
+            "|",
+            "|"
+        ]
+    ],
+    "autoClosingPairs": [
+        {
+            "open": "{",
+            "close": "}"
+        },
+        {
+            "open": "[",
+            "close": "]"
+        },
+        {
+            "open": "(",
+            "close": ")"
+        },
+        {
+            "open": "\"",
+            "close": "\"",
+            "notIn": [
+                "string"
+            ]
+        },
+        {
+            "open": "'",
+            "close": "'",
+            "notIn": [
+                "string",
+                "comment"
+            ]
+        },
+        {
+            "open": "###",
+            "close": "###",
+            "notIn": [
+                "string"
+            ]
+        },
+        {
+            "open": "#d#",
+            "close": "#d#",
+            "notIn": [
+                "string"
+            ]
+        },
+        {
+            "open": "|",
+            "close": "|",
+            "notIn": [
+                "string",
+                "comment"
+            ]
+        }
+    ],
+    "surroundingPairs": [
+        [
+            "{",
+            "}"
+        ],
+        [
+            "[",
+            "]"
+        ],
+        [
+            "(",
+            ")"
+        ],
+        [
+            "\"",
+            "\""
+        ],
+        [
+            "'",
+            "'"
+        ],
+        [
+            "###",
+            "###"
+        ],
+        [
+            "#d#",
+            "#d#"
+        ],
+        [
+            "|",
+            "|"
+        ]
+    ],
+    "colorizedBracketPairs": [
+        [
+            "{",
+            "}"
+        ],
+        [
+            "[",
+            "]"
+        ],
+        [
+            "(",
+            ")"
+        ]
+    ],
+    "indentationRules": {
+        "increaseIndentPattern": "^.*[:{]\\s*$|^\\s*\\|\\s*.*$",
+        "decreaseIndentPattern": "^\\s*(return|else|\\})\\b"
+    },
+    "onEnterRules": [
+        {
+            "beforeText": "^\\s*abstraction\\s+\\w+.*:\\s*$",
+            "action": {
+                "indent": "indent"
+            }
+        },
+        {
+            "beforeText": "^\\s*\\|\\s*.*$",
+            "action": {
+                "indent": "none"
+            }
+        },
+        {
+            "beforeText": "^\\s*(if|while|match|lambda|function).*:\\s*$",
+            "action": {
+                "indent": "indent"
+            }
+        },
+        {
+            "beforeText": "^\\s*->\\s*$",
+            "action": {
+                "indent": "indent"
+            }
+        }
+    ],
+    "folding": {
+        "markers": {
+            "start": "^\\s*(###|abstraction|match|if|while|function)",
+            "end": "^\\s*(###|return|\\})"
+        },
+        "offSide": true
+    },
+    "autoCloseBefore": ";:.,=}])>` \n\t",
+    "wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\`\\~\\!\\@\\#\\%\\^\\&\\*\\(\\)\\-\\=\\+\\[\\{\\]\\}\\\\\\|\\;\\:\\'\\\"\\,\\.\\<\\>\\/\\?\\s]+)"
+}

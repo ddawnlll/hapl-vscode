@@ -1,0 +1,25 @@
+{
+  "name": "hapl",
+  "displayName": ".hapl",
+  "description": "holy apl programming language support for vscode",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "hapl",
+      "aliases": ["hapl", "hapl"],
+      "extensions": [".hapl"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "hapl",
+      "scopeName": "",
+      "path": "./syntaxes/hapl.tmLanguage.json"
+    }]
+  }
+}
