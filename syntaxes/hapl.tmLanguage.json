@@ -1,32 +1,185 @@
 {
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-	"name": "hapl",
+	"name": "HAPL",
+	"scopeName": "source.hapl",
 	"patterns": [
+		{
+			"include": "#comments"
+		},
+		{
+			"include": "#strings"
+		},
+		{
+			"include": "#numbers"
+		},
 		{
 			"include": "#keywords"
 		},
 		{
-			"include": "#strings"
+			"include": "#types"
+		},
+		{
+			"include": "#operators"
+		},
+		{
+			"include": "#constants"
+		},
+		{
+			"include": "#functions"
 		}
 	],
 	"repository": {
-		"keywords": {
-			"patterns": [{
-				"name": "keyword.control.hapl",
-				"match": "\\b(if|while|for|return)\\b"
-			}]
-		},
-		"strings": {
-			"name": "string.quoted.double.hapl",
-			"begin": "\"",
-			"end": "\"",
+		"comments": {
 			"patterns": [
 				{
-					"name": "constant.character.escape.hapl",
-					"match": "\\\\."
+					"name": "comment.block.documentation.hapl",
+					"begin": "#d#",
+					"end": "#d#"
+				},
+				{
+					"name": "comment.block.hapl",
+					"begin": "###",
+					"end": "###"
+				},
+				{
+					"name": "comment.line.number-sign.hapl",
+					"match": "#.*$"
+				}
+			]
+		},
+		"keywords": {
+			"patterns": [
+				{
+					"name": "keyword.control.conditional.hapl",
+					"match": "\\b(if|then|else|match)\\b"
+				},
+				{
+					"name": "keyword.control.flow.hapl",
+					"match": "\\b(return|while)\\b"
+				},
+				{
+					"name": "keyword.other.abstraction.hapl",
+					"match": "\\b(abstraction|external|lambda|function|bind|var|static|const)\\b"
+				},
+				{
+					"name": "keyword.other.contract.hapl",
+					"match": "\\b(requires|ensures)\\b"
+				},
+				{
+					"name": "keyword.other.hapl",
+					"match": "\\b(of|from|as|in|with|which|type|abstracts)\\b"
+				}
+			]
+		},
+		"types": {
+			"patterns": [
+				{
+					"name": "entity.name.type.primitive.hapl",
+					"match": "\\b(Int|UInt|Float|Bool|String|Void|Char|Unit)\\b"
+				},
+				{
+					"name": "entity.name.type.collection.hapl",
+					"match": "\\b(Vector|List|Array)\\b"
+				},
+				{
+					"name": "entity.name.type.result.hapl",
+					"match": "@(Ok|Err|Some|None)\\b"
+				},
+				{
+					"name": "entity.name.type.custom.hapl",
+					"match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+				}
+			]
+		},
+		"strings": {
+			"patterns": [
+				{
+					"name": "string.quoted.double.hapl",
+					"begin": "\"",
+					"end": "\"",
+					"patterns": [
+						{
+							"name": "constant.character.escape.hapl",
+							"match": "\\\\."
+						}
+					]
+				},
+				{
+					"name": "string.quoted.single.hapl",
+					"begin": "'",
+					"end": "'",
+					"patterns": [
+						{
+							"name": "constant.character.escape.hapl",
+							"match": "\\\\."
+						}
+					]
+				}
+			]
+		},
+		"numbers": {
+			"patterns": [
+				{
+					"name": "constant.numeric.float.hapl",
+					"match": "\\b\\d+\\.\\d+\\b"
+				},
+				{
+					"name": "constant.numeric.integer.hapl",
+					"match": "\\b\\d+\\b"
+				}
+			]
+		},
+		"operators": {
+			"patterns": [
+				{
+					"name": "keyword.operator.pipe.hapl",
+					"match": "\\|>|<\\||\\|->|<-\\||\\|>>|<<\\||\\|=>|<=\\||\\|>=|=<\\|"
+				},
+				{
+					"name": "keyword.operator.bidirectional.hapl",
+					"match": "<->"
+				},
+				{
+					"name": "keyword.operator.arrow.hapl",
+					"match": "->"
+				},
+				{
+					"name": "keyword.operator.comparison.hapl",
+					"match": "==|!=|<=|>=|<|>"
+				},
+				{
+					"name": "keyword.operator.logical.hapl",
+					"match": "&&|\\|\\||!"
+				},
+				{
+					"name": "keyword.operator.arithmetic.hapl",
+					"match": "\\*\\*|\\+|-|\\*|/|%"
+				},
+				{
+					"name": "keyword.operator.assignment.hapl",
+					"match": "="
+				}
+			]
+		},
+		"constants": {
+			"patterns": [
+				{
+					"name": "constant.language.boolean.hapl",
+					"match": "\\b(true|false)\\b"
+				},
+				{
+					"name": "constant.language.null.hapl",
+					"match": "\\bNULL\\b"
+				}
+			]
+		},
+		"functions": {
+			"patterns": [
+				{
+					"name": "entity.name.function.hapl",
+					"match": "(?<=abstraction\\s+)[a-z_][a-zA-Z0-9_]*"
 				}
 			]
 		}
-	},
-	"scopeName": ""
+	}
 }
