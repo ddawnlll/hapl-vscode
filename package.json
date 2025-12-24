@@ -1,6 +1,7 @@
 {
   "name": "hapl",
-  "displayName": ".hapl",
+  "publisher": "dawn-ll",
+  "displayName": "HAPL",
   "description": "holy apl programming language support for vscode",
   "version": "0.0.1",
   "engines": {
@@ -18,7 +19,7 @@
     }],
     "grammars": [{
       "language": "hapl",
-      "scopeName": "",
+      "scopeName": "source.hapl",
       "path": "./syntaxes/hapl.tmLanguage.json"
     }]
   }
